@@ -1,0 +1,370 @@
+[2/20/2006 12:49 AM] .: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hana Ketema | Portfolio</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #f1f5f9;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav h1 {
+    color: #fbbf24;
+    font-size: 28px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    color: #f1f5f9;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #fbbf24;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Photo base container */
+.hero .photo-base {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 8px solid #fbbf24;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    margin-bottom: 20px;
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.hero .photo-base img {
+    width: 92%;
+    height: 92%;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.hero .photo-base:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 60px #fbbf24;
+}
+
+.hero h2 {
+    font-size: 50px;
+    margin-top: 10px;
+    color: #fffacd;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    animation: fadeUp 1s ease forwards;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-top: 10px;
+    color: #f0f8ff;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+/* SECTIONS */
+section {
+    padding: 80px 50px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #fbbf24;
+    font-size: 36px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    transition: transform 0.4s, box-shadow 0.4s, background 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    background: rgba(255,255,255,0.08);
+}
+
+/* PROJECTS */
+.project img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    transition: transform 0.5s;
+}
+
+.project img:hover {
+    transform: scale(1.05);
+}
+
+/* SKILLS */
+.skills {
+    text-align: center;
+}
+
+.skills span {
+    display: inline-block;
+    margin: 12px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    font-weight: 500;
+    transition: transform 0.3s;
+    cursor: default;
+}
+
+.skills span:hover {
+    transform: scale(1.15);
+}
+
+/* CONTACT */
+.contact input, .contact textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 12px;
+}
+
+.contact button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.4s, transform 0.3s, box-shadow 0.3s;
+}
+
+.contact button:hover {
+    background: linear-gradient(135deg, #f97316, #fbbf24);
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255,187,36,0.5);
+}
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #020617;
+    color: #fbbf24;
+    font-weight: 500;
+}
+
+/* ANIMATION */
+.fade {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    nav {
+        flex-direction: column;
+        padding: 20px 30px;
+    }
+    nav ul {
+        flex-direction: column;
+        margin-top: 15px;
+    }
+    nav ul li {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    .hero .photo-base {
+        width: 200px;
+        height: 200px;
+    }
+
+    .hero h2 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <h1>Hana</h1>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="photo-base">
+        <img src="hana.jpg" alt="Hana Photo">
+    </div>
+    <h2>Hana Ketema</h2>
+    <p>Student | Dreamer | Future Professional</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="fade">
+    <h2>About Me</h2>
+    <div class="grid">
+        <div class="card">
+            <p>Hello! I am Hana Ketema from Addis Ababa, Ethiopia. I love learning and creating new ideas.</p>
+        </div>
+        <div class="card">
+            <p>I study at Bori High School as a grade 11 student. My goal is to grow professionally and personally.</p>
+        </div>
+        <div class="card">
+            <p>My interests include creativity, technology, and continuous learning.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="fade">
+    <h2>Projects</h2>
+    <div class="grid">
+        <div class="card project">
+            <img src="mydrawing.jpg" width="200" height="400">
+            <h3>Creative Design</h3>
+            <p>Digital artwork and creative projects that reflect my style and skills.</p>
+        </div>
+        <div class="card project">
+            <img src="project2.jpg" width="200" height="400">
+            <h3>Portfolio Website</h3>
+            <p>This website is a showcase of my journey, skills, and creativity.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="fade">
+    <h2>Skills</h2>
+    <div class="skills">
+        <span>Creativity</span>
+        <span>Technology</span>
+        <span>Learning</span>
+        <span>Communication</span>
+        <span>Teamwork</span>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade">
+    <h2>Contact Me</h2>
+    <div class="grid">
+        <div class="card contact">
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Hana Ketema</p>
+</footer>
+
+<script>
+// Fade-in scroll animation
+const fades = document.querySelectorAll('.fade');
+window.addEventListener('scroll', ()=>{
+    fades.forEach(el=>{
+        const top = el.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+            el.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
